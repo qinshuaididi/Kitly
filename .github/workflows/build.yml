@@ -1,0 +1,50 @@
+name: Build Kitly
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kitly-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-build:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun swift --version
+      - name: Generate app icons from source
+        run: xcrun swift Tools/Icon.swift
+      - name: Build universal Release app
+        run: |
+          xcodebuild -project Kitly.xcodeproj -target Kitly -configuration Release \
+            SYMROOT="$PWD/build" OBJROOT="$PWD/build/obj" \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- \
+            CODE_SIGN_STYLE=Manual build
+          codesign --verify --deep --strict build/Release/Kitly.app
+          lipo -info build/Release/Kitly.app/Contents/MacOS/Kitly
+      - name: Package
+        run: |
+          mkdir -p dist
+          ditto -c -k --sequesterRsrc --keepParent build/Release/Kitly.app dist/Kitly-macOS-universal.zip
+          (cd dist && shasum -a 256 Kitly-macOS-universal.zip > SHA256SUMS)
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kitly-macOS-universal
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,13 @@
+.DS_Store
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.dSYM/
+*.app/
+.swiftpm/
+*.log
+
+.idea/
+dist/
+Sources/Assets.xcassets/AppIcon.appiconset/*.png

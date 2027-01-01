@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible problem with Kitly
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe actual behavior and expected behavior.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Kitly version, macOS version and architecture
+      placeholder: e.g. 1.0, macOS 15, Apple Silicon
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Use synthetic content; do not include private screen or clipboard data.
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Include only redacted diagnostics and synthetic screenshots.

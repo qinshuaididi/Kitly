@@ -761,7 +761,11 @@ class Editor: NSView {
       let glass = NSGlassEffectView()
       glass.style = .regular
       glass.cornerRadius = 23
+      // The interactive glass property is introduced with the macOS 27 SDK.
+      // Xcode 26.x (Swift 6.3) still compiles the regular glass appearance.
+      #if compiler(>=6.4)
       if #available(macOS 27, *) { glass.effectIsInteractive = true }
+      #endif
       barSurface = NSView()
       glass.autoresizingMask = [.width, .height]
       barSurface.addSubview(glass)

@@ -4,6 +4,10 @@
 
 Kitly 是只在菜单栏显示的 macOS 工具箱。首版提供临时剪贴板历史、区域截图、标注和置顶贴图。源码使用 Swift、AppKit、SwiftUI、ScreenCaptureKit 和 Core Graphics，无第三方运行依赖。
 
+## 下载安装
+
+前往 [最新正式 Release](https://github.com/qinshuaididi/Kitly/releases/latest) 下载通用 ZIP，支持 Apple Silicon 和 Intel，最低部署目标为 macOS 14。解压后将 Kitly.app 拖入应用程序目录。发行包使用临时签名，未经 Apple 公证，尚需实机验证。
+
 ## 在本机启动
 
 双击 `Kitly.app`，或在工程目录运行 `open build/Release/Kitly.app`。菜单栏里会出现单色 K 图标。程序没有 Dock 图标，设置和退出都在该菜单里。

@@ -1,5 +1,6 @@
 # Kitly
 
+[![Latest release](https://img.shields.io/github/v/release/qinshuaididi/Kitly)](https://github.com/qinshuaididi/Kitly/releases/latest)
 [![Build Kitly](https://github.com/qinshuaididi/Kitly/actions/workflows/build.yml/badge.svg)](https://github.com/qinshuaididi/Kitly/actions/workflows/build.yml)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000)
 ![Swift](https://img.shields.io/badge/Swift-native-F05138)
@@ -26,7 +27,7 @@ Kitly runs in the menu bar without a Dock icon. There is no account or cloud ser
 - macOS 14 or later
 - Apple Silicon or Intel Mac
 
-Download a successful build from [GitHub Actions](https://github.com/qinshuaididi/Kitly/actions/workflows/build.yml) (GitHub sign-in may be required to download CI artifacts). Extract the ZIP and move `Kitly.app` to Applications. The CI build is ad-hoc signed, not Apple-notarized.
+Download **Kitly-macOS-universal.zip** from the [latest release](https://github.com/qinshuaididi/Kitly/releases/latest). Extract the ZIP and move `Kitly.app` to Applications. Development builds are also available from [GitHub Actions](https://github.com/qinshuaididi/Kitly/actions/workflows/build.yml). The CI build is ad-hoc signed, not Apple-notarized.
 
 On first capture, macOS may request Screen Recording permission. Clipboard access can also prompt for permission. Grant only what your device policy allows. The app can still use clipboard features without screen recording. See the [Chinese guide](docs/README.zh-CN.md) for additional troubleshooting.
 

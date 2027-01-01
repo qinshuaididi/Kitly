@@ -1,5 +1,7 @@
 # Kitly
 
+[English](../README.md) · 简体中文
+
 Kitly 是只在菜单栏显示的 macOS 工具箱。首版提供临时剪贴板历史、区域截图、标注和置顶贴图。源码使用 Swift、AppKit、SwiftUI、ScreenCaptureKit 和 Core Graphics，无第三方运行依赖。
 
 ## 在本机启动
@@ -72,3 +74,7 @@ Git 仓库仅保存源码和构建配置。构建目录、临时测试图、本�
 ## GitHub Actions 构建
 
 推送 main 或手动启动 Build Kitly 工作流，由 macOS runner 生成图标，构建 arm64 与 x86_64 通用 Release app，并产出 ZIP 与 SHA-256 校验值。CI 使用临时 ad-hoc 签名，不包含原本机签名证书或 Apple Developer ID 公证；首次打开或换签名时可能需要按系统提示重新授权，仅在设备策略允许时使用。交互功能和录屏权限需在实际 Mac 上独立验证。
+
+## 许可证
+
+本项目采用 [MIT 许可证](../LICENSE)。

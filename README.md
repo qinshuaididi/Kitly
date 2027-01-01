@@ -3,6 +3,7 @@
 [![Build Kitly](https://github.com/qinshuaididi/Kitly/actions/workflows/build.yml/badge.svg)](https://github.com/qinshuaididi/Kitly/actions/workflows/build.yml)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000)
 ![Swift](https://img.shields.io/badge/Swift-native-F05138)
+[![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen)](LICENSE)
 
 **A lightweight, native macOS menu bar toolbox for clipboard history, screenshots, annotation, and pinned images.**
 
@@ -69,3 +70,7 @@ Kitly skips known concealed/temporary clipboard types and file references, but o
 - [Code of conduct](CODE_OF_CONDUCT.md)
 
 Please share reproducible examples using synthetic content. Never include actual clipboard contents, screenshots of sensitive information, signing credentials, or private local logs in public issues.
+
+## License
+
+Kitly is distributed under the [MIT License](LICENSE).
